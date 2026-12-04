@@ -82,28 +82,40 @@ const MARKS: [number, string, string][] = [
 export function EngagementChart() {
   return (
     <InfoCard title="Tessera Labs" note="Engagement over seven days">
-      <Dither
-        field="area"
-        cell={2}
-        contrast={1.5}
-        ink="azure"
-        className="border-line mt-1.5 min-h-[250px] flex-1 border"
+      <motion.div
+        initial={{ clipPath: "inset(0 100% 0 0)" }}
+        whileInView={{ clipPath: "inset(0 0% 0 0)" }}
+        viewport={{ once: true }}
+        transition={{ duration: 1, ease }}
+        className="mt-1.5 flex min-h-[250px] flex-1 flex-col"
       >
-        {MARKS.map(([x, title, note]) => (
-          <div
-            key={title}
-            style={{ left: `${x}%` }}
-            className="border-ink/40 absolute inset-y-0 border-l border-dashed"
-          >
-            <b className="bg-paper absolute top-2 left-1.5 px-1 text-xs leading-normal font-medium">
-              {title}
-            </b>
-            <span className="bg-paper text-graphite absolute top-7 left-1.5 px-1 text-[11.5px] leading-normal whitespace-nowrap">
-              {note}
-            </span>
-          </div>
-        ))}
-      </Dither>
+        <Dither
+          field="area"
+          cell={2}
+          contrast={1.5}
+          ink="azure"
+          className="border-line min-h-[250px] flex-1 border"
+        >
+          {MARKS.map(([x, title, note], i) => (
+            <motion.div
+              key={title}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: 0.3 + i * 0.2 }}
+              style={{ left: `${x}%` }}
+              className="border-ink/40 absolute inset-y-0 border-l border-dashed"
+            >
+              <b className="bg-paper absolute top-2 left-1.5 px-1 text-xs leading-normal font-medium">
+                {title}
+              </b>
+              <span className="bg-paper text-graphite absolute top-7 left-1.5 px-1 text-[11.5px] leading-normal whitespace-nowrap">
+                {note}
+              </span>
+            </motion.div>
+          ))}
+        </Dither>
+      </motion.div>
     </InfoCard>
   );
 }

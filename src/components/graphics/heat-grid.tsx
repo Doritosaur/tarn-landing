@@ -1,3 +1,5 @@
+import * as motion from "motion/react-client";
+
 import { InfoCard } from "../infographics";
 
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"];
@@ -11,11 +13,16 @@ const ROWS: [string, number[]][] = [
 /** Dot radius per priority level: the denser the dots, the sooner to act. */
 const RADIUS = [0, 0.35, 0.65, 0.95, 1.3];
 
-function Cell({ level }: { level: number }) {
+/** `delay` staggers the cell's entrance on scroll; omit it for a static cell (the legend). */
+function Cell({ level, delay }: { level: number; delay?: number }) {
   const r = RADIUS[level];
   return (
-    <div
+    <motion.div
       aria-label={`Priority ${level} of 4`}
+      initial={delay === undefined ? false : { opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.4, delay }}
       style={{
         backgroundImage: `radial-gradient(circle at 1.5px 1.5px, #1c6bf0 ${r}px, transparent ${r + 0.4}px)`,
         backgroundSize: "3px 3px",
@@ -36,11 +43,11 @@ export function HeatGrid() {
             {d}
           </span>
         ))}
-        {ROWS.map(([name, levels]) => (
+        {ROWS.map(([name, levels], row) => (
           <div key={name} className="contents">
             <span className="truncate pr-2 text-[13.5px]">{name}</span>
             {levels.map((level, i) => (
-              <Cell key={DAYS[i]} level={level} />
+              <Cell key={DAYS[i]} level={level} delay={(row + i) * 0.06} />
             ))}
           </div>
         ))}

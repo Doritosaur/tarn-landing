@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "motion/react";
-import { useState } from "react";
+import { motion, useInView } from "motion/react";
+import { useRef, useState } from "react";
 
 import { PLANS } from "@/content/pricing";
 import { useBilling } from "@/store/billing";
@@ -13,6 +13,9 @@ const PRICED = PLANS.filter((p) => p.price);
 /** Pick a team size and see what each plan costs per month, drawn as dithered bars. */
 export function SeatCalculator() {
   const [seats, setSeats] = useState(12);
+  const ref = useRef<HTMLDivElement>(null);
+  // Bars start empty and fill once, when the calculator scrolls into view.
+  const seen = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
   const yearly = useBilling((s) => s.yearly);
   const totals = PRICED.map((p) => ({
     name: p.name,
@@ -40,7 +43,7 @@ export function SeatCalculator() {
           Per month, billed {yearly ? "yearly" : "monthly"}. Viewers are free.
         </p>
       </div>
-      <div className="grid gap-5">
+      <div ref={ref} className="grid gap-5">
         {totals.map((t, i) => (
           <div key={t.name}>
             <div className="mb-1.5 flex justify-between">
@@ -51,8 +54,8 @@ export function SeatCalculator() {
             </div>
             <div className="h-6 bg-[#f0f0ed]">
               <motion.div
-                initial={false}
-                animate={{ clipPath: `inset(0 ${100 - (t.cost / max) * 100}% 0 0)` }}
+                initial={{ clipPath: "inset(0 100% 0 0)" }}
+                animate={{ clipPath: `inset(0 ${seen ? 100 - (t.cost / max) * 100 : 100}% 0 0)` }}
                 transition={{ type: "spring", stiffness: 160, damping: 24 }}
                 className="size-full"
               >

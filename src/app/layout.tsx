@@ -5,6 +5,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 
 import { Footer } from "@/components/footer";
 import { JsonLd } from "@/components/json-ld";
+import { MotionProvider } from "@/components/motion-provider";
 import { Nav } from "@/components/nav";
 import { SITE } from "@/lib/site";
 
@@ -44,11 +45,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             description: SITE.description,
           }}
         />
-        <div className="border-line bg-paper mx-auto min-h-screen max-w-[1100px] border-x">
-          <Nav />
-          <main>{children}</main>
-          <Footer />
-        </div>
+        <MotionProvider>
+          <div className="border-line bg-paper mx-auto min-h-screen max-w-[1100px] border-x">
+            <Nav />
+            <main>{children}</main>
+            <Footer />
+          </div>
+        </MotionProvider>
       </body>
     </html>
   );

@@ -52,9 +52,13 @@ export function SyncRules() {
   return (
     <InfoCard title="Sync rules" note={`${active} of ${rules.length} on`}>
       <ul>
-        {rules.map((r) => (
-          <li
+        {rules.map((r, i) => (
+          <motion.li
             key={r.id}
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45, delay: i * 0.08 }}
             className="border-line flex items-center gap-4 border-b py-4 last:border-b-0"
           >
             <div className="min-w-0 flex-1">
@@ -62,7 +66,7 @@ export function SyncRules() {
               <span className="text-graphite text-[13px]">{r.detail}</span>
             </div>
             <Switch on={r.on} label={r.title} onToggle={() => toggle(r.id)} />
-          </li>
+          </motion.li>
         ))}
       </ul>
     </InfoCard>
