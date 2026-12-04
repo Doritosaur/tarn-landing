@@ -1,0 +1,28 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - name: format
+      glob: "*.{ts,tsx,js,mjs,json,css,md,yml}"
+      run: pnpm exec prettier --write {staged_files}
+      stage_fixed: true
+    - name: lint
+      glob: "*.{ts,tsx,js,mjs}"
+      run: pnpm exec eslint --fix --max-warnings 0 --no-warn-ignored {staged_files}
+      stage_fixed: true
+    - name: types
+      glob: "*.{ts,tsx}"
+      run: pnpm exec tsc --noEmit
+
+commit-msg:
+  jobs:
+    - name: conventional commit
+      run: |
+        grep -qE '^(feat|fix|chore|docs|refactor|style|test|perf|build|ci|revert)(\([a-z0-9-]+\))?!?: .{3,}' {1} \
+          || { echo "Use a conventional commit, e.g. 'feat(hero): add summit labels'"; exit 1; }
+
+pre-push:
+  jobs:
+    - name: lint
+      run: pnpm lint --max-warnings 0
+    - name: build
+      run: pnpm build
