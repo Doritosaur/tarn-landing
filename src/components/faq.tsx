@@ -1,5 +1,7 @@
 import { SITE } from "@/lib/site";
 
+import { faqJsonLd, JsonLd } from "./json-ld";
+
 export const HOME_FAQ: [string, string][] = [
   [
     "Does it send emails on its own?",
@@ -21,6 +23,7 @@ type Props = { title?: string; items: [string, string][] };
 export function Faq({ title = "Questions we hear first.", items }: Props) {
   return (
     <section id="faq" className="border-line grid scroll-mt-16 border-t md:grid-cols-[1fr_1.4fr]">
+      <JsonLd data={faqJsonLd(items)} />
       <div className="pad border-line pt-[clamp(56px,8vw,96px)] pb-14 md:border-r">
         <h2 className="display max-w-[640px] text-[clamp(26px,3.8vw,40px)]">{title}</h2>
         <p className="text-graphite mt-4">

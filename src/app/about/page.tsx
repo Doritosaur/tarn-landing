@@ -6,7 +6,10 @@ import { Band, PageHead } from "@/components/page-head";
 import { Tiles } from "@/components/tiles";
 import { HISTORY, ROLES, TEAM, VALUES } from "@/content/about";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = {
+  title: "About",
+  description: "Why we are building Tarn, the team behind it, and the open roles.",
+};
 
 function History() {
   return (

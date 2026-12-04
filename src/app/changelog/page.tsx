@@ -6,7 +6,10 @@ import { Band, PageHead } from "@/components/page-head";
 import { RELEASES } from "@/content/changelog";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Changelog" };
+export const metadata: Metadata = {
+  title: "Changelog",
+  description: "Every Tarn release in plain words: what shipped, week by week.",
+};
 
 export default function ChangelogPage() {
   return (

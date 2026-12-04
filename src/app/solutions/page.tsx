@@ -9,7 +9,10 @@ import { Band, PageHead } from "@/components/page-head";
 import { Split } from "@/components/split";
 import { Tiles } from "@/components/tiles";
 
-export const metadata: Metadata = { title: "Solutions" };
+export const metadata: Metadata = {
+  title: "Solutions",
+  description: "Tarn for sales teams, revenue operations and founders, from startup to enterprise.",
+};
 
 const SEGMENTS = [
   {

@@ -5,6 +5,10 @@ import type { FieldName } from "@/lib/dither/fields";
 export const SITE = {
   name: "Tarn",
   email: "hello@tarn.so",
+  /** Canonical origin. Override per environment with NEXT_PUBLIC_SITE_URL. */
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://tarn.so",
+  description:
+    "Find the accounts that look like your best customers and run outreach until a meeting lands.",
   tagline:
     "Go-to-market that finds its own pipeline. Built for revenue teams who would rather talk to customers than maintain lists.",
 } as const;

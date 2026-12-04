@@ -3,7 +3,10 @@ import type { Metadata } from "next";
 import { DemoForm } from "@/components/demo-form";
 import { Dither } from "@/components/dither";
 
-export const metadata: Metadata = { title: "Book a demo" };
+export const metadata: Metadata = {
+  title: "Book a demo",
+  description: "Thirty minutes with the team. Bring a CRM export and we will rank it live.",
+};
 
 export default function DemoPage() {
   return (

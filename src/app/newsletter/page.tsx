@@ -8,7 +8,10 @@ import { Dither } from "@/components/dither";
 import { SubscribeForm } from "@/components/newsletter";
 import { Band, PageHead } from "@/components/page-head";
 
-export const metadata: Metadata = { title: "The Quiet Half" };
+export const metadata: Metadata = {
+  title: "The Quiet Half",
+  description: "The Quiet Half: a six-minute newsletter on selling better, every other Thursday.",
+};
 
 const READERSHIP: [string, string, string][] = [
   ["11.8", "k", "readers across 2,300 companies"],

@@ -8,7 +8,11 @@ import { PageHead } from "@/components/page-head";
 import { BillingToggle, Plans } from "@/components/plans";
 import { BILLING_FAQ, COMPARE } from "@/content/pricing";
 
-export const metadata: Metadata = { title: "Pricing" };
+export const metadata: Metadata = {
+  title: "Pricing",
+  description:
+    "Per-seat pricing with unlimited accounts. Compare Team, Scale and Enterprise plans.",
+};
 
 const PLAN_NAMES = ["Team", "Scale", "Enterprise"];
 

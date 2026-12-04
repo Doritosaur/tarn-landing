@@ -10,7 +10,11 @@ import { Band, PageHead } from "@/components/page-head";
 import { Integrations } from "@/components/proof";
 import { Split } from "@/components/split";
 
-export const metadata: Metadata = { title: "Product" };
+export const metadata: Metadata = {
+  title: "Product",
+  description:
+    "Account discovery, live buying signals, reasoned outreach and one timeline for every account.",
+};
 
 const SECURITY: [string, string][] = [
   ["Read-first access", "Starts read-only. Writes need an explicit approval."],

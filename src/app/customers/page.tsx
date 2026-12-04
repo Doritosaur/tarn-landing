@@ -6,7 +6,10 @@ import { BeforeAfter } from "@/components/graphics/before-after";
 import { PageHead } from "@/components/page-head";
 import { CASES, QUOTES, RESULTS } from "@/content/customers";
 
-export const metadata: Metadata = { title: "Customers" };
+export const metadata: Metadata = {
+  title: "Customers",
+  description: "How revenue teams use Tarn to find accounts and book more meetings.",
+};
 
 function CaseStudies() {
   return (
