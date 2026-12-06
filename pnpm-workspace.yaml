@@ -1,3 +1,5 @@
 allowBuilds:
+  # postinstall only runs `lefthook install`, which the `prepare` script already does
+  lefthook: false
   sharp: false
   unrs-resolver: false
